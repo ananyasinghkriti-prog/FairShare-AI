@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -416,3 +417,6 @@ h3,
     scroll-behavior: auto;
   }
 }
+=======
+@import "tailwindcss";
+>>>>>>> 954b523642a3082bd3972a8b92444c918a0df6ca
