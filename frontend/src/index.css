@@ -1,0 +1,418 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   ChainedLens design tokens
+   A restrained system: a carefully selected neutral surface plus one accent.
+   Dark mode is a near-black charcoal, never a saturated purple field.
+   Light mode is a soft neutral off-white, never pure white.
+--------------------------------------------------------------------------- */
+
+:root {
+  --background: 240 12% 98%;
+  --foreground: 240 12% 12%;
+  --muted: 240 8% 94%;
+  --muted-foreground: 240 6% 42%;
+  --card: 240 14% 99.5%;
+  --border: 240 8% 88%;
+  --border-strong: 240 8% 79%;
+  --accent: 265 60% 48%;
+  --accent-foreground: 240 14% 99%;
+  --violet: 265 42% 52%;
+  --lavender: 265 32% 66%;
+  --ring: 265 60% 48%;
+  --success: 155 44% 34%;
+  --warning: 32 74% 42%;
+  --danger: 355 60% 46%;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --background: 240 7% 5%;
+  --foreground: 240 8% 96%;
+  --muted: 240 6% 10%;
+  --muted-foreground: 240 6% 63%;
+  --card: 240 7% 7%;
+  --border: 240 6% 16%;
+  --border-strong: 240 6% 26%;
+  --accent: 265 68% 64%;
+  --accent-foreground: 240 10% 6%;
+  --violet: 265 40% 52%;
+  --lavender: 265 26% 72%;
+  --ring: 265 68% 64%;
+  --success: 155 42% 46%;
+  --warning: 38 68% 56%;
+  --danger: 355 58% 60%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: hsl(var(--accent) / 0.28);
+}
+
+/* Focus visibility that respects the identity */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring) / 0.7);
+  outline-offset: 2px;
+}
+
+/* Thin, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border-strong)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--border-strong));
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* ---------------------------------------------------------------------------
+   Decorative utilities. Kept minimal: structure, not noise.
+--------------------------------------------------------------------------- */
+
+/* Subtle dot grid; implies structure without decoration. */
+.dot-grid {
+  background-image: radial-gradient(hsl(var(--foreground) / 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.dot-grid-fade {
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 78%);
+}
+
+/* A single, restrained light source. Low opacity, wide and soft. */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hairline {
+  box-shadow: inset 0 0 0 1px hsl(var(--border));
+}
+
+/* Barely-there grain, reserved for large atmospheric sections. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+   Motion. Intentional, lightweight, and shortened. One easing curve throughout.
+--------------------------------------------------------------------------- */
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) scale(1.04);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes text-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes nudge-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes nudge-x-loop {
+  0% {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+.animate-drift {
+  animation: drift 13s ease-in-out infinite;
+}
+.animate-fade-up {
+  animation: fade-up 0.6s var(--ease) both;
+}
+.animate-text-rise {
+  animation: text-rise 0.55s var(--ease) both;
+}
+.animate-page-in {
+  animation: page-in 0.4s var(--ease) both;
+}
+.animate-shimmer {
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+.animate-nudge-x {
+  animation: nudge-x 1.8s ease-in-out infinite;
+}
+.animate-nudge-x-loop {
+  animation: nudge-x-loop 2.2s ease-in-out infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+.animate-dash-flow {
+  animation: dash-flow 1.6s linear infinite;
+}
+
+/* Scroll-triggered reveal. Elements start hidden and become visible once the
+   Reveal component observes them entering the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Animated underline for navigation and inline links. */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: currentColor;
+  transition: transform 0.3s var(--ease);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after,
+.link-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Scroll progress indicator pinned to the top of the viewport. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 2px;
+  transform-origin: 0 50%;
+  background: hsl(var(--accent));
+  will-change: transform;
+}
+
+/* Custom cursor: one hairline ring, neutral at rest, accent on interactive elements. */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  height: 14px;
+  width: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--foreground) / 0.22);
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease), width 0.15s var(--ease), height 0.15s var(--ease),
+    margin 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.cursor-ring.is-ready {
+  opacity: 1;
+}
+.cursor-ring.is-hot {
+  height: 20px;
+  width: 20px;
+  margin: -10px 0 0 -10px;
+  border-color: hsl(var(--accent) / 0.55);
+}
+
+/* Magnetic controls ease back to rest. */
+.magnetic {
+  transition: transform 0.18s var(--ease);
+}
+
+/* Accordion: grid-rows trick keeps the panel measurable and animatable. */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s var(--ease);
+}
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* Branded skeleton shimmer. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: hsl(var(--muted));
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.06), transparent);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-drift,
+  .animate-fade-up,
+  .animate-text-rise,
+  .animate-page-in,
+  .animate-shimmer,
+  .animate-nudge-x,
+  .animate-nudge-x-loop,
+  .animate-spin-slow,
+  .animate-dash-flow {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .accordion-panel {
+    transition: none !important;
+  }
+  .magnetic {
+    transition: none !important;
+    transform: none !important;
+  }
+  .cursor-ring {
+    display: none !important;
+  }
+  .skeleton::after {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
